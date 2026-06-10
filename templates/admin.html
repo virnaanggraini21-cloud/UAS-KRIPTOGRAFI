@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Pembeli</title>
+</head>
+<body>
+
+<h1>Data Pembeli Tiket</h1>
+
+<a href="/admin/export-pdf">Export PDF</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Jenis Tiket</th>
+        <th>Jumlah</th>
+        <th>Total Harga</th>
+    </tr>
+
+    {% for p in pembeli %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nama }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.jenis_tiket }}</td>
+        <td>{{ p.jumlah_tiket }}</td>
+        <td>Rp {{ "{:,.0f}".format(p.total_harga).replace(",", ".") }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

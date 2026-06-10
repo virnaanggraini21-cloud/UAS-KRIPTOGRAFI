@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tiket Berhasil</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="judul">
+        <img src="{{ url_for('static', filename='samhani.png') }}">
+        Pemesanan Berhasil!
+        <img src="{{ url_for('static', filename='tatpung.png') }}">
+    </h1>
+
+    <p><strong>Nama:</strong> {{ nama }}</p>
+
+    <p><strong>Email:</strong> {{ email }}</p>
+
+    <p><strong>Jenis Tiket:</strong> {{ jenis_tiket }}</p>
+
+    <p><strong>Jumlah Tiket:</strong> {{ jumlah_tiket }} tiket</p>
+
+    <p><strong>Harga/Tiket:</strong>
+        Rp {{ "{:,.0f}".format(harga_satuan).replace(",", ".") }}
+    </p>
+
+    <p class="total-harga">
+        Total Bayar:
+        Rp {{ "{:,.0f}".format(total_harga).replace(",", ".") }}
+    </p>
+
+    <hr>
+
+    <h3 class="judul-besar">QR Code Tiket</h3>
+
+    <img class="qr-code"
+         src="{{ url_for('static', filename='qr/' + qr_file) }}"
+         alt="QR Code">
+
+    <p style="text-align:center;">
+        Simpan QR Code ini dan tunjukkan saat masuk acara.
+    </p>
+
+    <a href="/">Pesan Tiket Lagi</a>
+
+</div>
+
+</body>
+</html>

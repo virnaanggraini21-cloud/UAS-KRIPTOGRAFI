@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pemesanan Tiket</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="judul">
+    <img src="{{ url_for('static', filename='yeppy.png') }}">
+    Pemesanan Tiket Konser
+    <img src="{{ url_for('static', filename='darling.png') }}">
+    </h1>
+
+    <form method="POST">
+
+        <label>Nama:</label><br>
+        <input type="text" name="nama" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Jenis Tiket:</label><br>
+
+        <select name="jenis_tiket"
+                id="jenis_tiket"
+                onchange="hitungTotal()">
+
+            <option value="CAT1">CAT 1 – Rp 50.000</option>
+            <option value="CAT2">CAT 2 – Rp 100.000</option>
+            <option value="CAT3">CAT 3 – Rp 150.000</option>
+            <option value="VIP">VIP – Rp 250.000</option>
+
+        </select><br><br>
+
+        <label>Jumlah Tiket:</label><br>
+
+        <input type="number"
+               name="jumlah_tiket"
+               id="jumlah_tiket"
+               min="1"
+               max="10"
+               value="1"
+               required
+               oninput="hitungTotal()"><br><br>
+
+        <p class="total-harga">
+            Total: <span id="preview_total">Rp 50.000</span>
+        </p>
+
+        <button type="submit">
+            Pesan Tiket
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+const HARGA = {
+    CAT1: 50000,
+    CAT2: 100000,
+    CAT3: 150000,
+    VIP: 250000
+};
+
+function hitungTotal() {
+
+    const jenis =
+        document.getElementById('jenis_tiket').value;
+
+    const jumlah =
+        parseInt(document.getElementById('jumlah_tiket').value) || 1;
+
+    const total =
+        (HARGA[jenis] || 0) * jumlah;
+
+    document.getElementById('preview_total').textContent =
+        'Rp ' + total.toLocaleString('id-ID');
+}
+
+</script>
+
+</body>
+</html>
